@@ -1,0 +1,19 @@
+# macOS system files
+.DS_Store
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Supabase temporary files
+supabase/.temp/
+
+# Log files
+*.log

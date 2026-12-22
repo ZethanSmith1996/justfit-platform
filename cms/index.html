@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Dashboard | JustFit CMS</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+</head>
+
+<body class="workspace-page" data-access="admin">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+
+        Verifying secure access...
+
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">
+                Management
+            </span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html"
+                   class="active"
+                   aria-current="page">
+                    Dashboard
+                </a>
+
+                <a href="products.html">
+                    Products
+                </a>
+
+                <a href="orders.html">
+                    Orders
+                </a>
+
+                <a href="content.html">
+                    Website Management
+                </a>
+
+                <a href="settings.html">
+                    Settings
+                </a>
+
+                <a href="../epos/index.html">
+                    EPOS - Till
+                </a>
+
+                <a href="../index.html">
+                    View Website
+                </a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>Dashboard</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <section class="workspace-welcome">
+
+                    <h2>Welcome to JustFit</h2>
+
+                    <p>
+                        Manage your business from
+                        one central workspace.
+                    </p>
+
+                </section>
+
+                <section class="workspace-panel">
+
+                    <h2>Quick actions</h2>
+
+                    <div class="quick-actions">
+
+                        <a href="products.html"
+                           class="quick-action">
+                            Manage products
+                        </a>
+
+                        <a href="orders.html"
+                           class="quick-action">
+                            Manage orders
+                        </a>
+
+                        <a href="content.html"
+                           class="quick-action">
+                            Edit website
+                        </a>
+
+                        <a href="../epos/index.html"
+                           class="quick-action">
+                            Open EPOS
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <section class="workspace-panel">
+
+                    <h2>Business overview</h2>
+
+                    <p>
+                        Dashboard statistics will be
+                        connected during development.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

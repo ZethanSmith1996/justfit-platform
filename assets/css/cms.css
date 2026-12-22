@@ -1,0 +1,267 @@
+
+/* =====================================================
+   JustFit Staff Workspace
+   Shared CMS and EPOS Layout
+   ===================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.workspace-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.workspace-sidebar {
+    background: #171717;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    gap: 24px;
+}
+
+.workspace-sidebar .logo {
+    text-decoration: none;
+    padding: 0 12px;
+}
+
+.workspace-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-heading {
+    padding: 0 12px;
+    color: #aaaaaa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.workspace-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #dddddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.workspace-nav a:hover {
+    background: #333333;
+    color: #ffffff;
+}
+
+.workspace-nav a.active {
+    background: #c4f238;
+    color: #171717;
+    font-weight: 700;
+}
+
+.workspace-sidebar-bottom {
+    margin-top: auto;
+}
+
+.signout-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.signout-button:hover {
+    background: #333333;
+}
+
+.workspace-content {
+    min-width: 0;
+}
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
+    padding: 16px 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+.workspace-header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.staff-identity {
+    text-align: right;
+}
+
+.staff-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.staff-role {
+    display: block;
+    font-size: 12px;
+    color: #666666;
+}
+
+.workspace-main {
+    padding: 28px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.workspace-welcome {
+    margin-bottom: 24px;
+}
+
+.workspace-welcome h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.workspace-welcome p {
+    color: #666666;
+    margin: 0;
+}
+
+.workspace-panel {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.workspace-panel h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.workspace-panel p {
+    color: #666666;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quick-action {
+    display: block;
+    padding: 18px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    color: #171717;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.quick-action:hover {
+    background: #f5f5f5;
+    border-color: #171717;
+}
+
+.workspace-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    color: #666666;
+}
+
+.workspace-error {
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #efcaca;
+    border-radius: 6px;
+    background: #fff1f1;
+    color: #a51d1d;
+}
+
+.workspace-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 900px) {
+
+    .workspace-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .workspace-main {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .workspace-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-sidebar {
+        display: none;
+    }
+
+    .workspace-sidebar.is-open {
+        display: flex;
+    }
+
+    .workspace-menu-toggle {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border: 1px solid #dddddd;
+        border-radius: 6px;
+        background: #ffffff;
+        cursor: pointer;
+    }
+
+    .workspace-header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .workspace-main {
+        padding: 16px;
+    }
+
+    .workspace-welcome h2 {
+        font-size: 23px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+}

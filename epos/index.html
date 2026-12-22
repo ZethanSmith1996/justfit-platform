@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>EPOS | JustFit</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/epos.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+</head>
+
+<body class="workspace-page" data-access="staff">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+
+        Verifying secure access...
+
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">
+                Retail workspace
+            </span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html"
+                   class="active"
+                   aria-current="page">
+                    EPOS - Till
+                </a>
+
+                <a href="../cms/orders.html">
+                    Orders
+                </a>
+
+                <a href="../cms/index.html"
+                   data-admin-only
+                   hidden>
+                    CMS Dashboard
+                </a>
+
+                <a href="../cms/products.html"
+                   data-admin-only
+                   hidden>
+                    Product Management
+                </a>
+
+                <a href="../index.html">
+                    View Website
+                </a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>EPOS - Till</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <section class="workspace-welcome">
+
+                    <h2>JustFit Retail Workspace</h2>
+
+                    <p>
+                        Process in-store sales using
+                        the shared JustFit platform.
+                    </p>
+
+                </section>
+
+                <section class="workspace-panel">
+
+                    <h2>Point of sale</h2>
+
+                    <p>
+                        Your staff session has been
+                        authenticated successfully.
+                    </p>
+
+                    <p>
+                        Product selection, basket and
+                        payment functionality will be
+                        connected during EPOS development.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

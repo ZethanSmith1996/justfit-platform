@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Staff Sign In | JustFit</title>
+
+    <link
+        rel="stylesheet"
+        href="assets/css/shared.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="assets/css/auth.css"
+    >
+
+    <script
+        type="module"
+        src="assets/js/staff-login.js"
+    ></script>
+
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+
+        <a
+            href="index.html"
+            class="logo"
+            aria-label="JustFit homepage"
+        >
+            Just<span>Fit</span>
+        </a>
+
+        <span class="portal-label">
+            Staff Portal
+        </span>
+
+    </header>
+
+    <main class="auth-main">
+
+        <section
+            class="auth-card"
+            aria-labelledby="login-heading"
+        >
+
+            <div class="auth-introduction">
+
+                <div
+                    class="auth-symbol"
+                    aria-hidden="true"
+                >
+                    JF
+                </div>
+
+                <h1 id="login-heading">
+                    Staff sign in
+                </h1>
+
+                <p>
+                    Access your JustFit workspace.
+                </p>
+
+            </div>
+
+            <form id="staff-login-form">
+
+                <div class="auth-field">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="username"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+                <div class="auth-field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="password-toggle"
+                            aria-controls="password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="login-message"
+                    class="auth-message"
+                    role="alert"
+                    hidden
+                ></div>
+
+                <button
+                    type="submit"
+                    id="login-button"
+                    class="btn btn-primary auth-submit"
+                    disabled
+                >
+                    Loading...
+                </button>
+
+            </form>
+
+            <p class="auth-notice">
+                Authorised staff only
+            </p>
+
+            <div class="auth-divider"></div>
+
+            <a
+                href="index.html"
+                class="return-link"
+            >
+                Return to JustFit website
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        JustFit Staff Portal &middot; Secure access
+    </footer>
+
+</body>
+
+</html>

@@ -28,10 +28,10 @@ Currently in the planning and design phase.
 - [x] Requirements analysis
 - [x] MoSCoW prioritisation
 - [x] User persona
-- [ ] User stories and acceptance criteria
-- [ ] Wireframes
-- [ ] Design approval
-- [ ] Database development
+- [x] User stories and acceptance criteria
+- [x] Wireframes
+- [x] Design approval
+- [-] Database development
 - [ ] Application development
 - [ ] Testing and evaluation
 - [ ] Final deployment

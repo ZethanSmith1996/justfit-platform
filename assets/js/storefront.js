@@ -1,5 +1,6 @@
 // JustFit — Homepage, catalogue, product and information views
 import { element, link, money, safeURL, catalogue, content, picture, productCard } from './storefront-data.js';
+import { addToBasket } from './basket-store.js';
 import { branding } from './components.js';
 
 const main = document.querySelector('#main-content');
@@ -188,9 +189,27 @@ async function productPage() {
     const quantity = element('input');
     quantity.type = 'number'; quantity.min = '1'; quantity.value = '1'; quantity.step = '1';
     quantityLabel.append(quantity);
-    const add = element('button', 'Add to basket — coming next', 'btn btn-primary');
+    const add = element('button', 'Add to basket', 'btn btn-primary');
     add.disabled = true;
-    details.append(status, quantityLabel, add, element('p', 'Basket and favourites will be enabled in the next development stages.', 'shop-muted'));
+    const feedback = element('p');
+    feedback.setAttribute('role', 'status');
+    details.append(status, quantityLabel, add, feedback, link('View basket', 'basket.html'));
+    add.onclick = async () => {
+        add.disabled = true;
+        try {
+            const id = add.dataset.variantId;
+            const count = Number(quantity.value);
+            const fresh = await catalogue();
+            const variant = fresh.products.find((p) => p.id === product.id)?.variants.find((v) => v.id === id);
+            if (!variant) throw new Error('This variant is no longer available.');
+            addToBasket(id, count, variant.stock_quantity);
+            feedback.textContent = 'Added to your basket.';
+        } catch (error) {
+            feedback.textContent = error.message || 'Unable to add product.';
+        } finally {
+            update();
+        }
+    };
     function showGallery(variant) {
         const images = product.images.filter((i) => !i.variant_id || i.variant_id === variant?.id);
         const preferred = images.find((i) => i.variant_id && i.variant_id === variant?.id) || images[0];
@@ -218,8 +237,9 @@ async function productPage() {
         quantity.disabled = !variant || variant.stock_quantity < 1;
         quantity.max = String(variant?.stock_quantity || 1);
         quantity.value = String(Math.max(1, Math.min(Number(quantity.value) || 1, variant?.stock_quantity || 1)));
-        // A later basket module can consume the selected variant without trusting client prices.
+        // Enable purchase only for a complete, available variant.
         add.dataset.variantId = variant?.id || '';
+        add.disabled = !variant || variant.stock_quantity < 1;
         showGallery(variant);
     }
     layout.append(gallery, details);

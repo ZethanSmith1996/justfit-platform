@@ -1,0 +1,96 @@
+/* JustFit — Basket and checkout */
+.purchase-page {
+    padding-block: 32px 60px;
+}
+
+.purchase-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.purchase-panel {
+    background: var(--colour-surface);
+    border: 1px solid var(--colour-border, #ddd);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.purchase-summary {
+    position: sticky;
+    top: 16px;
+}
+
+.purchase-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.purchase-row .shop-picture {
+    width: 85px;
+    flex: 0 0 85px;
+}
+
+.purchase-row > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.purchase-page input:not([type="radio"]),
+.purchase-page select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #999;
+    border-radius: 4px;
+}
+
+.purchase-page label {
+    display: block;
+    margin-block: 12px;
+}
+
+.purchase-row input {
+    max-width: 90px;
+}
+
+.purchase-page .btn {
+    margin-block: 8px;
+}
+
+.purchase-total {
+    font-weight: bold;
+    font-size: 1.25rem;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+}
+
+.purchase-page progress {
+    width: 100%;
+    accent-color: var(--colour-primary);
+}
+
+.purchase-notice {
+    padding: 12px;
+    background: #eee;
+    color: #171717;
+}
+
+@media (max-width: 760px) {
+    .purchase-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-summary {
+        position: static;
+    }
+
+    .purchase-row {
+        flex-wrap: wrap;
+    }
+}

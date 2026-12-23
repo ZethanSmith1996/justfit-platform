@@ -20,6 +20,9 @@
     <script type="module"
             src="../assets/js/workspace.js"></script>
 
+    <script type="module"
+        src="../assets/js/dashboard.js"></script>        
+
 </head>
 
 <body class="workspace-page" data-access="admin">
@@ -127,16 +130,102 @@
                      role="alert"
                      hidden></div>
 
-                <section class="workspace-welcome">
+                
+<section class="workspace-welcome dashboard-heading">
 
-                    <h2>Welcome to JustFit</h2>
+    <div>
 
-                    <p>
-                        Manage your business from
-                        one central workspace.
-                    </p>
+        <h2 id="dashboard-welcome">
+            Welcome to JustFit
+        </h2>
 
-                </section>
+        <p>
+            Here's what's happening in your business.
+        </p>
+
+    </div>
+
+    <button type="button"
+            id="dashboard-refresh"
+            class="btn btn-secondary">
+
+        Refresh dashboard
+
+    </button>
+
+</section>
+
+<div id="dashboard-error"
+     class="workspace-error"
+     role="alert"
+     hidden></div>
+
+<section class="dashboard-stats"
+         aria-label="Business statistics">
+
+    <article class="dashboard-stat">
+
+        <span class="stat-label">
+            Active products
+        </span>
+
+        <strong id="stat-products"
+                class="stat-value">—</strong>
+
+        <span class="stat-description">
+            Active catalogue products
+        </span>
+
+    </article>
+
+    <article class="dashboard-stat">
+
+        <span class="stat-label">
+            Active variants
+        </span>
+
+        <strong id="stat-variants"
+                class="stat-value">—</strong>
+
+        <span class="stat-description">
+            Active product variations
+        </span>
+
+    </article>
+
+    <article class="dashboard-stat stat-warning">
+
+        <span class="stat-label">
+            Low-stock variants
+        </span>
+
+        <strong id="stat-low-stock"
+                class="stat-value">—</strong>
+
+        <span id="stock-threshold-label"
+              class="stat-description">
+            Below inventory threshold
+        </span>
+
+    </article>
+
+    <article class="dashboard-stat stat-danger">
+
+        <span class="stat-label">
+            Out-of-stock variants
+        </span>
+
+        <strong id="stat-out-of-stock"
+                class="stat-value">—</strong>
+
+        <span class="stat-description">
+            No available inventory
+        </span>
+
+    </article>
+
+</section>
+
 
                 <section class="workspace-panel">
 
@@ -168,16 +257,64 @@
 
                 </section>
 
-                <section class="workspace-panel">
+                
+<section class="workspace-panel">
 
-                    <h2>Business overview</h2>
+    <div class="dashboard-section-heading">
 
-                    <p>
-                        Dashboard statistics will be
-                        connected during development.
-                    </p>
+        <h2>Inventory alerts</h2>
 
-                </section>
+        <span id="inventory-alert-count">
+            Loading...
+        </span>
+
+    </div>
+
+    <div class="dashboard-table-wrapper">
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="inventory-alerts">
+
+                <tr>
+                    <td colspan="4">
+                        Loading inventory...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<div class="dashboard-connection"
+     role="status">
+
+    <span id="connection-indicator"
+          class="connection-indicator"></span>
+
+    <span id="connection-status">
+        Checking database connection...
+    </span>
+
+    <span id="dashboard-updated"></span>
+
+</div>
+
 
             </main>
 

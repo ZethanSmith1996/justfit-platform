@@ -101,8 +101,16 @@ async function initialiseWorkspace() {
 
         });
 
-        loading.hidden = true;
-        workspace.hidden = false;
+    loading.hidden = true;
+    workspace.hidden = false;
+
+    document.dispatchEvent(
+        new CustomEvent('justfit:workspace-ready', {
+            detail: {
+                profile
+            }
+        })
+    );
 
     } catch (error) {
 

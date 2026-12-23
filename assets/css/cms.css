@@ -1023,3 +1023,197 @@
     }
 
 }
+
+
+/* =====================================================
+   CMS Product Editor
+   ===================================================== */
+
+.editor-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #666666;
+}
+
+.editor-breadcrumb a {
+    color: #171717;
+    font-weight: 600;
+}
+
+.product-editor-tabs button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171717;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.product-editor-tabs button.active {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+}
+
+.product-editor-tabs button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#product-editor-form .workspace-panel h2 {
+    margin-top: 0;
+}
+
+.editor-readonly-value {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background: #f5f5f5;
+    box-sizing: border-box;
+}
+
+.visibility-options {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.visibility-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.visibility-option input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #171717;
+}
+
+.visibility-option strong,
+.visibility-option small {
+    display: block;
+}
+
+.visibility-option small {
+    margin-top: 5px;
+    color: #666666;
+    font-size: 13px;
+}
+
+.editor-information {
+    padding: 16px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background: #f5f5f5;
+    font-size: 14px;
+    color: #444444;
+}
+
+.product-editor-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+#editor-change-status {
+    color: #666666;
+    font-size: 13px;
+}
+
+#editor-change-status.unsaved {
+    color: #854d0e;
+    font-weight: 600;
+}
+
+.editor-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.editor-action-buttons a {
+    text-decoration: none;
+}
+
+#product-archive-panel {
+    margin-top: 20px;
+}
+
+#product-archive-panel h2 {
+    margin-top: 0;
+}
+
+.archive-button {
+    background: #ffffff;
+    border: 1px solid #b91c1c;
+    color: #b91c1c;
+    cursor: pointer;
+}
+
+.archive-button:hover {
+    background: #fef2f2;
+}
+
+#product-editor-form button:disabled,
+#duplicate-product:disabled,
+#archive-product:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+
+    .product-editor-tabs button {
+        flex: 1 1 auto;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .product-editor-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .editor-action-buttons > * {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .visibility-option {
+        padding: 14px;
+    }
+
+}
+
+a.product-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+a.product-edit-button:hover {
+    background: #f5f5f5;
+}
+
+.product-page-actions a {
+    text-decoration: none;
+}

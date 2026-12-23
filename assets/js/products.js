@@ -704,26 +704,29 @@ function renderProductRow(product) {
         )
     );
 
-    // Editing will be enabled in the editor stage.
 
-    const actionCell = createElement('td');
+// Product editing and duplication.
 
-    const editButton = createElement(
-        'button',
-        'product-edit-button',
-        'Edit'
-    );
+const actionCell = createElement('td');
 
-    editButton.type = 'button';
+const editButton = createElement(
+    'a',
+    'product-edit-button',
+    'Edit'
+);
 
-    editButton.disabled = true;
+editButton.href =
+    `product-editor.html?id=${
+        encodeURIComponent(product.id)
+    }`;
 
-    editButton.dataset.productId = product.id;
+editButton.setAttribute(
+    'aria-label',
+    `Edit ${product.name}`
+);
 
-    editButton.title =
-        'Available in the product editor stage';
+actionCell.appendChild(editButton);
 
-    actionCell.appendChild(editButton);
 
     row.append(
         productCell,

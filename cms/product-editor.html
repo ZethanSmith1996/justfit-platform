@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Product Editor | JustFit CMS</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+    <script type="module"
+            src="../assets/js/product-editor.js"></script>
+
+</head>
+
+<body class="workspace-page" data-access="admin">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+        Verifying secure access...
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">Management</span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html">Dashboard</a>
+
+                <a href="products.html" class="active">
+                    Products
+                </a>
+
+                <a href="orders.html">Orders</a>
+
+                <a href="content.html">
+                    Website Management
+                </a>
+
+                <a href="settings.html">Settings</a>
+
+                <a href="../epos/index.html">EPOS - Till</a>
+
+                <a href="../index.html">View Website</a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>Product editor</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <nav class="editor-breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="products.html">Products</a>
+                    <span>/</span>
+                    <span id="editor-breadcrumb-label">
+                        Product editor
+                    </span>
+
+                </nav>
+
+                <section class="workspace-welcome
+                                dashboard-heading">
+
+                    <div>
+                        <h2 id="product-editor-title">
+                            Loading product...
+                        </h2>
+
+                        <p id="product-editor-subtitle">
+                            Manage product information.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="duplicate-product"
+                            class="btn filter-reset"
+                            hidden>
+                        Duplicate product
+                    </button>
+
+                </section>
+
+                <div id="product-editor-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <div id="product-editor-success"
+                     class="settings-success"
+                     role="status"
+                     hidden></div>
+
+                <div id="product-editor-loading"
+                     class="workspace-panel"
+                     role="status">
+                    Loading product information...
+                </div>
+
+                <form id="product-editor-form" hidden>
+
+                    <nav class="catalogue-tabs
+                                product-editor-tabs"
+                         aria-label="Product editor sections">
+
+                        <button type="button"
+                                class="active"
+                                data-editor-section="general"
+                                aria-pressed="true">
+                            General information
+                        </button>
+
+                        <button type="button" disabled>
+                            Media
+                        </button>
+
+                        <button type="button" disabled>
+                            Options &amp; variants
+                        </button>
+
+                        <button type="button" disabled>
+                            Inventory
+                        </button>
+
+                        <button type="button"
+                                data-editor-section="visibility"
+                                aria-pressed="false">
+                            Visibility
+                        </button>
+
+                    </nav>
+
+                    <!-- General information -->
+
+                    <section id="editor-general"
+                             class="workspace-panel">
+
+                        <h2>General information</h2>
+
+                        <div class="settings-form-grid">
+
+                            <div class="settings-field full-width">
+
+                                <label for="product-name">
+                                    Product name *
+                                </label>
+
+                                <input type="text"
+                                       id="product-name"
+                                       maxlength="150"
+                                       required>
+
+                            </div>
+
+                            <div class="settings-field full-width">
+
+                                <label for="product-slug">
+                                    Product URL slug
+                                </label>
+
+                                <input type="text"
+                                       id="product-slug"
+                                       readonly>
+
+                                <small>
+                                    Generated automatically for
+                                    new products. Existing URLs
+                                    are preserved.
+                                </small>
+
+                            </div>
+
+                            <div class="settings-field full-width">
+
+                                <label for="product-description">
+                                    Description
+                                </label>
+
+                                <textarea id="product-description"
+                                          maxlength="10000"
+                                          rows="6"></textarea>
+
+                            </div>
+
+                            <div class="settings-field">
+
+                                <label for="product-category">
+                                    Category
+                                </label>
+
+                                <select id="product-category">
+
+                                    <option value="">
+                                        Uncategorised
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="settings-field">
+
+                                <label for="product-price">
+                                    Base price (£) *
+                                </label>
+
+                                <input type="number"
+                                       id="product-price"
+                                       min="0"
+                                       max="999999.99"
+                                       step="0.01"
+                                       required>
+
+                            </div>
+
+                            <div class="settings-field">
+
+                                <label for="product-status">
+                                    Product status
+                                </label>
+
+                                <select id="product-status">
+
+                                    <option value="draft">
+                                        Draft
+                                    </option>
+
+                                    <option value="active">
+                                        Active
+                                    </option>
+
+                                    <option value="archived">
+                                        Archived
+                                    </option>
+
+                                </select>
+
+                                <small id="product-status-help">
+                                    New products begin as drafts.
+                                </small>
+
+                            </div>
+
+                            <div class="settings-field">
+
+                                <label>Active variants</label>
+
+                                <div id="editor-variant-count"
+                                     class="editor-readonly-value">
+                                    0
+                                </div>
+
+                                <small>
+                                    Managed in the variants section.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Visibility -->
+
+                    <section id="editor-visibility"
+                             class="workspace-panel"
+                             hidden>
+
+                        <h2>Product visibility</h2>
+
+                        <p class="editor-description">
+                            Configure where this product
+                            should appear.
+                        </p>
+
+                        <div class="visibility-options">
+
+                            <label class="visibility-option">
+
+                                <input type="checkbox"
+                                       id="product-website">
+
+                                <span>
+                                    <strong>Website enabled</strong>
+
+                                    <small>
+                                        Make active products
+                                        eligible for online sale.
+                                    </small>
+                                </span>
+
+                            </label>
+
+                            <label class="visibility-option">
+
+                                <input type="checkbox"
+                                       id="product-epos">
+
+                                <span>
+                                    <strong>EPOS enabled</strong>
+
+                                    <small>
+                                        Make active products
+                                        eligible for in-store sale.
+                                    </small>
+                                </span>
+
+                            </label>
+
+                            <label class="visibility-option">
+
+                                <input type="checkbox"
+                                       id="product-featured">
+
+                                <span>
+                                    <strong>Featured product</strong>
+
+                                    <small>
+                                        Mark this product for
+                                        featured catalogue content.
+                                    </small>
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                        <div class="editor-information">
+
+                            Draft and archived products remain
+                            unavailable for purchase regardless
+                            of their channel settings.
+
+                        </div>
+
+                    </section>
+
+                    <div class="product-editor-actions">
+
+                        <span id="editor-change-status"
+                              role="status">
+                            No unsaved changes
+                        </span>
+
+                        <div class="editor-action-buttons">
+
+                            <a href="products.html"
+                               class="btn filter-reset">
+                                Cancel
+                            </a>
+
+                            <button type="button"
+                                    id="save-product-draft"
+                                    class="btn filter-reset">
+                                Save as draft
+                            </button>
+
+                            <button type="submit"
+                                    id="save-product"
+                                    class="btn btn-primary">
+                                Save changes
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <section id="product-archive-panel"
+                         class="workspace-panel"
+                         hidden>
+
+                    <h2>Product lifecycle</h2>
+
+                    <p id="archive-description"
+                       class="editor-description">
+                        Archive products without removing
+                        their inventory or historical records.
+                    </p>
+
+                    <button type="button"
+                            id="archive-product"
+                            class="btn archive-button">
+                        Archive product
+                    </button>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

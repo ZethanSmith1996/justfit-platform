@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Products | JustFit CMS</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+    <script type="module"
+            src="../assets/js/products.js"></script>
+
+</head>
+
+<body class="workspace-page" data-access="admin">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+
+        Verifying secure access...
+
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">
+                Management
+            </span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html">
+                    Dashboard
+                </a>
+
+                <a href="products.html"
+                   class="active"
+                   aria-current="page">
+                    Products
+                </a>
+
+                <a href="orders.html">
+                    Orders
+                </a>
+
+                <a href="content.html">
+                    Website Management
+                </a>
+
+                <a href="settings.html">
+                    Settings
+                </a>
+
+                <a href="../epos/index.html">
+                    EPOS - Till
+                </a>
+
+                <a href="../index.html">
+                    View Website
+                </a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>Products</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <section class="workspace-welcome
+                                dashboard-heading">
+
+                    <div>
+
+                        <h2>Product management</h2>
+
+                        <p>
+                            Manage your catalogue,
+                            pricing and inventory.
+                        </p>
+
+                    </div>
+
+                    <div class="product-page-actions">
+
+                        <button type="button"
+                                id="refresh-products"
+                                class="btn btn-secondary">
+                            Refresh
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                disabled
+                                title="Available in the product editor stage">
+                            + Add product
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div id="products-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <section class="dashboard-stats"
+                         aria-label="Catalogue statistics">
+
+                    <article class="dashboard-stat">
+                        <span class="stat-label">
+                            All products
+                        </span>
+                        <strong id="count-all"
+                                class="stat-value">—</strong>
+                    </article>
+
+                    <article class="dashboard-stat">
+                        <span class="stat-label">
+                            Active
+                        </span>
+                        <strong id="count-active"
+                                class="stat-value">—</strong>
+                    </article>
+
+                    <article class="dashboard-stat">
+                        <span class="stat-label">
+                            Draft
+                        </span>
+                        <strong id="count-draft"
+                                class="stat-value">—</strong>
+                    </article>
+
+                    <article class="dashboard-stat">
+                        <span class="stat-label">
+                            Archived
+                        </span>
+                        <strong id="count-archived"
+                                class="stat-value">—</strong>
+                    </article>
+
+                </section>
+
+                <section class="workspace-panel">
+
+                    <div class="product-search">
+
+                        <label for="product-search">
+                            Search products
+                        </label>
+
+                        <input type="search"
+                               id="product-search"
+                               placeholder="Search product name or SKU...">
+
+                    </div>
+
+                    <div class="product-filters">
+
+                        <div class="filter-field">
+
+                            <label for="filter-category">
+                                Category
+                            </label>
+
+                            <select id="filter-category">
+                                <option value="all">
+                                    All categories
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="filter-status">
+                                Status
+                            </label>
+
+                            <select id="filter-status">
+                                <option value="all">All statuses</option>
+                                <option value="active">Active</option>
+                                <option value="draft">Draft</option>
+                                <option value="archived">Archived</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="filter-channel">
+                                Sales channel
+                            </label>
+
+                            <select id="filter-channel">
+                                <option value="all">All channels</option>
+                                <option value="website">Website enabled</option>
+                                <option value="epos">EPOS enabled</option>
+                                <option value="both">Both enabled</option>
+                                <option value="hidden">Neither enabled</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="filter-stock">
+                                Stock
+                            </label>
+
+                            <select id="filter-stock">
+                                <option value="all">All stock levels</option>
+                                <option value="healthy">Healthy stock</option>
+                                <option value="low">Has low-stock variants</option>
+                                <option value="out">Has out-of-stock variants</option>
+                                <option value="none">No active variants</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="product-sort">
+                                Sort by
+                            </label>
+
+                            <select id="product-sort">
+                                <option value="name-asc">Name A–Z</option>
+                                <option value="name-desc">Name Z–A</option>
+                                <option value="price-asc">Price: low to high</option>
+                                <option value="price-desc">Price: high to low</option>
+                                <option value="stock-asc">Stock: low to high</option>
+                                <option value="stock-desc">Stock: high to low</option>
+                                <option value="updated">Recently updated</option>
+                            </select>
+
+                        </div>
+
+                        <button type="button"
+                                id="clear-filters"
+                                class="btn filter-reset">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                    <div class="product-results-heading">
+
+                        <span id="product-result-count"
+                              role="status">
+                            Loading products...
+                        </span>
+
+                        <div class="page-size-control">
+
+                            <label for="page-size">
+                                Per page
+                            </label>
+
+                            <select id="page-size">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-table-wrapper">
+
+                        <table class="dashboard-table
+                                      product-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Base price</th>
+                                    <th scope="col">Variants</th>
+                                    <th scope="col">Stock</th>
+                                    <th scope="col">Channels</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="product-table-body">
+
+                                <tr>
+                                    <td colspan="8">
+                                        Loading catalogue...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="product-pagination">
+
+                        <span id="pagination-summary"></span>
+
+                        <div class="pagination-buttons">
+
+                            <button type="button"
+                                    id="previous-page"
+                                    class="btn pagination-button"
+                                    disabled>
+                                Previous
+                            </button>
+
+                            <span id="page-indicator">
+                                Page 1 of 1
+                            </span>
+
+                            <button type="button"
+                                    id="next-page"
+                                    class="btn pagination-button"
+                                    disabled>
+                                Next
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-connection"
+                     role="status">
+
+                    <span id="products-connection-indicator"
+                          class="connection-indicator"></span>
+
+                    <span id="products-connection-status">
+                        Checking database connection...
+                    </span>
+
+                    <span id="products-updated"></span>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

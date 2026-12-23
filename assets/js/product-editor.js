@@ -2,6 +2,12 @@
 import { supabase } from './supabase-client.js';
 
 import {
+    initialiseVariantManager,
+    openVariantManager,
+    hasPendingVariantChanges
+} from './variant-manager.js';
+
+import {
     ROLES,
     getCurrentProfile
 } from './auth.js';
@@ -164,6 +170,7 @@ function setBusy(busy) {
 // Editor sections
 // -----------------------------------------------------
 
+
 function showSection(section) {
 
     $('editor-general').hidden =
@@ -171,6 +178,9 @@ function showSection(section) {
 
     $('editor-visibility').hidden =
         section !== 'visibility';
+
+    $('editor-variants').hidden =
+        section !== 'variants';
 
     for (const button of document.querySelectorAll(
         '[data-editor-section]'
@@ -188,20 +198,14 @@ function showSection(section) {
 
     }
 
-}
+    if (section === 'variants') {
 
-for (const button of document.querySelectorAll(
-    '[data-editor-section]'
-)) {
+        openVariantManager();
 
-    button.addEventListener(
-        'click',
-        () => showSection(
-            button.dataset.editorSection
-        )
-    );
+    }
 
 }
+
 
 // -----------------------------------------------------
 // Category loading
@@ -1056,6 +1060,17 @@ async function changeLifecycle() {
 // Event listeners
 // -----------------------------------------------------
 
+document.querySelectorAll('[data-editor-section]')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            showSection(button.dataset.editorSection);
+
+        });
+
+    });
+
 $('product-name').addEventListener(
     'input',
     () => {
@@ -1072,15 +1087,28 @@ $('product-name').addEventListener(
     }
 );
 
+
+function handleGeneralChange(event) {
+
+    if (event.target.closest('#editor-variants')) {
+        return;
+    }
+
+    setDirty(true);
+
+}
+
 form.addEventListener(
     'input',
-    () => setDirty(true)
+    handleGeneralChange
 );
 
 form.addEventListener(
     'change',
-    () => setDirty(true)
+    handleGeneralChange
 );
+
+
 
 form.addEventListener(
     'submit',
@@ -1088,10 +1116,20 @@ form.addEventListener(
 
         event.preventDefault();
 
+        if (
+            event.target === form &&
+            !$('editor-variants').hidden
+        ) {
+
+            return;
+
+        }
+
         saveProduct();
 
     }
 );
+
 
 $('save-product-draft').addEventListener(
     'click',
@@ -1131,11 +1169,16 @@ $('duplicate-product').addEventListener(
     }
 );
 
+
 window.addEventListener(
     'beforeunload',
     event => {
 
-        if (state.dirty || state.saving) {
+        if (
+            state.dirty ||
+            state.saving ||
+            hasPendingVariantChanges()
+        ) {
 
             event.preventDefault();
 
@@ -1146,10 +1189,35 @@ window.addEventListener(
     }
 );
 
+
 // Ensure hidden general fields do not prevent
 // validation when saving from the Visibility section.
 
 form.noValidate = true;
+
+initialiseVariantManager({
+
+    getProduct: () => state.product,
+
+    canWrite: () =>
+        state.loaded &&
+        !state.saving &&
+        !state.dirty &&
+        !state.uncertain,
+
+    onVariantsChanged: async () => {
+
+        state.activeVariants =
+            await fetchActiveVariantCount(
+                state.id
+            );
+
+        updateStatusControls();
+
+    }
+
+});
+
 
 // Initialise after successful staff authentication.
 

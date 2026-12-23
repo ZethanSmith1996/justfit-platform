@@ -182,7 +182,9 @@
                             Media
                         </button>
 
-                        <button type="button" disabled>
+                        <button type="button"
+                                data-editor-section="variants"
+                                aria-pressed="false">
                             Options &amp; variants
                         </button>
 
@@ -327,6 +329,266 @@
                         </div>
 
                     </section>
+
+
+<!-- Options and variant management -->
+
+<section id="editor-variants"
+         class="workspace-panel"
+         hidden>
+
+    <h2>Options &amp; variants</h2>
+
+    <p class="editor-description">
+        Configure reusable product options and manage
+        individual product variations.
+    </p>
+
+    <div id="variant-save-first"
+         class="editor-information"
+         hidden>
+
+        Save the general product information before
+        configuring its variants.
+
+    </div>
+
+    <div id="variant-manager" hidden>
+
+        <div id="variant-error"
+             class="workspace-error"
+             role="alert"
+             hidden></div>
+
+        <div id="variant-success"
+             class="settings-success"
+             role="status"
+             hidden></div>
+
+        <div id="variant-loading"
+             role="status"
+             hidden>
+            Loading product variants...
+        </div>
+
+        <div id="variant-content" hidden>
+
+            <div class="variant-section-heading">
+
+                <h3>Configure product options</h3>
+
+                <button type="button"
+                        id="refresh-variants"
+                        class="btn filter-reset">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="variant-option-toolbar">
+
+                <select id="available-product-option"
+                        aria-label="Choose reusable option">
+
+                    <option value="">
+                        Choose an option
+                    </option>
+
+                </select>
+
+                <button type="button"
+                        id="add-product-option"
+                        class="btn btn-secondary">
+                    Add option
+                </button>
+
+            </div>
+
+            <div id="selected-product-options"></div>
+
+            <div id="variant-structure-notice"
+                 class="editor-information"
+                 hidden>
+
+                This product already has variants.
+                You can expand its available values,
+                but its existing option structure
+                cannot be removed or replaced.
+
+            </div>
+
+            <div class="variant-generation-summary">
+
+                <div>
+
+                    <strong id="variant-preview-count">
+                        1 possible combination
+                    </strong>
+
+                    <small id="variant-preview-description">
+                        Standard variant without options
+                    </small>
+
+                </div>
+
+                <button type="button"
+                        id="generate-variants"
+                        class="btn btn-primary">
+                    Generate variants
+                </button>
+
+            </div>
+
+            <div id="variant-combination-preview"
+                 class="variant-combination-preview">
+            </div>
+
+            <hr class="variant-divider">
+
+            <div class="variant-section-heading">
+
+                <h3>Existing variants</h3>
+
+                <span id="variant-total-count">
+                    0 variants
+                </span>
+
+            </div>
+
+            <div class="dashboard-table-wrapper">
+
+                <table class="dashboard-table
+                              variant-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Variant</th>
+                            <th>SKU</th>
+                            <th>Barcode</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="variant-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="variant-edit-panel"
+                 class="variant-edit-panel"
+                 hidden>
+
+                <div class="variant-section-heading">
+
+                    <h3 id="variant-edit-title">
+                        Edit variant
+                    </h3>
+
+                    <button type="button"
+                            id="cancel-variant-edit"
+                            class="btn filter-reset">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+
+                        <label for="variant-sku">
+                            SKU *
+                        </label>
+
+                        <input type="text"
+                               id="variant-sku"
+                               maxlength="100">
+
+                    </div>
+
+                    <div class="settings-field">
+
+                        <label for="variant-barcode">
+                            Barcode
+                        </label>
+
+                        <input type="text"
+                               id="variant-barcode"
+                               maxlength="100">
+
+                    </div>
+
+                    <div class="settings-field">
+
+                        <label for="variant-price">
+                            Price override (£)
+                        </label>
+
+                        <input type="number"
+                               id="variant-price"
+                               min="0"
+                               max="999999.99"
+                               step="0.01">
+
+                        <small>
+                            Leave blank to use the
+                            product's base price.
+                        </small>
+
+                    </div>
+
+                    <div class="settings-field">
+
+                        <label>Current stock</label>
+
+                        <div id="variant-stock-display"
+                             class="editor-readonly-value">
+                            0
+                        </div>
+
+                        <small>
+                            Stock adjustments are managed
+                            in the Inventory section.
+                        </small>
+
+                    </div>
+
+                    <label class="variant-active-control">
+
+                        <input type="checkbox"
+                               id="variant-active">
+
+                        Active variant
+
+                    </label>
+
+                </div>
+
+                <div class="variant-edit-actions">
+
+                    <button type="button"
+                            id="save-variant"
+                            class="btn btn-primary">
+                        Save variant
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 
                     <!-- Visibility -->
 

@@ -1217,3 +1217,216 @@ a.product-edit-button:hover {
 .product-page-actions a {
     text-decoration: none;
 }
+
+
+/* =====================================================
+   CMS Variant Management
+   ===================================================== */
+
+.variant-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.variant-section-heading h3 {
+    margin: 0;
+}
+
+.variant-option-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.variant-option-toolbar select {
+    flex: 1;
+    min-width: 180px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    font: inherit;
+}
+
+.variant-option-card {
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.variant-option-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.variant-option-heading h4 {
+    margin: 0;
+}
+
+.variant-value-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.variant-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.variant-value:has(input:checked) {
+    border-color: #171717;
+    background: #eeeeee;
+}
+
+.variant-value input {
+    accent-color: #171717;
+}
+
+.variant-colour-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #aaaaaa;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.variant-generation-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f5f5f5;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.variant-generation-summary strong,
+.variant-generation-summary small {
+    display: block;
+}
+
+.variant-generation-summary small {
+    color: #666666;
+    margin-top: 4px;
+}
+
+.variant-combination-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.variant-preview-item {
+    padding: 5px 9px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.variant-preview-item.existing {
+    color: #166534;
+    background: #f0fdf4;
+}
+
+.variant-divider {
+    border: 0;
+    border-top: 1px solid #dddddd;
+    margin: 28px 0;
+}
+
+.variant-table {
+    min-width: 850px;
+}
+
+.variant-sku-cell {
+    overflow-wrap: anywhere;
+    max-width: 240px;
+    font-size: 12px;
+}
+
+.variant-price-note {
+    display: block;
+    color: #666666;
+    font-size: 11px;
+}
+
+.variant-edit-panel {
+    padding: 20px;
+    margin-top: 24px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.variant-active-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+}
+
+.variant-active-control input {
+    width: 18px;
+    height: 18px;
+    accent-color: #171717;
+}
+
+.variant-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#variant-manager button:disabled,
+#variant-manager select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+
+    .variant-option-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .variant-generation-summary {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .variant-edit-panel {
+        padding: 14px;
+    }
+
+    .variant-edit-actions button {
+        width: 100%;
+    }
+
+}

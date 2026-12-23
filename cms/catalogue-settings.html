@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Catalogue Settings | JustFit CMS</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+    <script type="module"
+            src="../assets/js/catalogue-settings.js"></script>
+
+</head>
+
+<body class="workspace-page" data-access="admin">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+        Verifying secure access...
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">Management</span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html">Dashboard</a>
+
+                <a href="products.html" class="active">
+                    Products
+                </a>
+
+                <a href="orders.html">Orders</a>
+
+                <a href="content.html">
+                    Website Management
+                </a>
+
+                <a href="settings.html">Settings</a>
+
+                <a href="../epos/index.html">EPOS - Till</a>
+
+                <a href="../index.html">View Website</a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>Products</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <section class="workspace-welcome">
+
+                    <h2>Catalogue configuration</h2>
+
+                    <p>
+                        Manage reusable categories,
+                        product options and values.
+                    </p>
+
+                </section>
+
+                <nav class="catalogue-tabs"
+                     aria-label="Product management sections">
+
+                    <a href="products.html">
+                        All products
+                    </a>
+
+                    <a id="categories-tab"
+                       href="?tab=categories">
+                        Categories
+                    </a>
+
+                    <a id="options-tab"
+                       href="?tab=options">
+                        Options &amp; values
+                    </a>
+
+                </nav>
+
+                <div id="settings-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <div id="settings-success"
+                     class="settings-success"
+                     role="status"
+                     hidden></div>
+
+                <!-- Category management -->
+
+                <section id="categories-panel"
+                         class="workspace-panel"
+                         hidden>
+
+                    <div class="settings-section-heading">
+
+                        <div>
+                            <h2>Product categories</h2>
+                            <p>
+                                Organise your product catalogue.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="add-category"
+                                class="btn btn-primary"
+                                disabled>
+                            + Add category
+                        </button>
+
+                    </div>
+
+                    <div class="dashboard-table-wrapper">
+
+                        <table class="dashboard-table
+                                      category-table">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Slug</th>
+                                    <th scope="col">Products</th>
+                                    <th scope="col">Order</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="category-table-body">
+                                <tr>
+                                    <td colspan="6">
+                                        Loading categories...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Option management -->
+
+                <section id="options-panel"
+                         class="workspace-panel"
+                         hidden>
+
+                    <div class="settings-section-heading">
+
+                        <div>
+                            <h2>Product options</h2>
+                            <p>
+                                Create reusable product attributes.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="add-option"
+                                class="btn btn-primary"
+                                disabled>
+                            + Add option
+                        </button>
+
+                    </div>
+
+                    <div id="option-list">
+                        Loading options...
+                    </div>
+
+                </section>
+
+                <!-- Shared editor -->
+
+                <section id="settings-editor"
+                         class="workspace-panel"
+                         hidden>
+
+                    <h2 id="editor-title">Editor</h2>
+
+                    <p id="editor-description"
+                       class="editor-description"></p>
+
+                    <form id="settings-form">
+
+                        <div id="editor-fields"
+                             class="settings-form-grid"></div>
+
+                        <div id="editor-error"
+                             class="workspace-error"
+                             role="alert"
+                             hidden></div>
+
+                        <div class="settings-form-actions">
+
+                            <button type="button"
+                                    id="cancel-editor"
+                                    class="btn filter-reset">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    id="save-editor"
+                                    class="btn btn-primary">
+                                Save changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <div class="dashboard-connection"
+                     role="status">
+
+                    <span id="settings-connection-indicator"
+                          class="connection-indicator"></span>
+
+                    <span id="settings-connection-status">
+                        Checking database connection...
+                    </span>
+
+                    <button type="button"
+                            id="refresh-settings"
+                            class="btn filter-reset">
+                        Refresh
+                    </button>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

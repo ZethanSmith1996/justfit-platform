@@ -758,3 +758,268 @@
     }
 
 }
+
+
+/* =====================================================
+   Catalogue Categories and Options
+   ===================================================== */
+
+.catalogue-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+}
+
+.catalogue-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171717;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.catalogue-tabs a.active {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+}
+
+.settings-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.settings-section-heading h2 {
+    margin: 0;
+}
+
+.settings-section-heading p {
+    margin: 5px 0 0;
+    color: #666666;
+    font-size: 14px;
+}
+
+.category-table {
+    min-width: 680px;
+}
+
+.settings-edit-button {
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #171717;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.settings-edit-button:hover {
+    background: #f5f5f5;
+}
+
+.option-card {
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.option-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.option-card-header h3 {
+    margin: 0 0 4px;
+}
+
+.option-meta {
+    font-size: 13px;
+    color: #666666;
+}
+
+.option-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.option-value-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #171717;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.option-value-button:hover {
+    border-color: #171717;
+    background: #f5f5f5;
+}
+
+.option-colour {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #aaaaaa;
+    flex-shrink: 0;
+}
+
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.settings-field {
+    min-width: 0;
+}
+
+.settings-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.settings-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.settings-field input:not([type="checkbox"]),
+.settings-field textarea,
+.settings-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #b8b8b8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171717;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.settings-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.settings-field input[readonly] {
+    background: #f5f5f5;
+    color: #666666;
+}
+
+.settings-field input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #171717;
+}
+
+.settings-field small {
+    display: block;
+    margin-top: 7px;
+    color: #666666;
+    font-size: 12px;
+}
+
+.settings-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+}
+
+.editor-description {
+    color: #666666;
+    font-size: 14px;
+}
+
+.settings-success {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+#settings-editor {
+    margin-top: 24px;
+    scroll-margin-top: 20px;
+}
+
+#settings-editor h2 {
+    margin-top: 0;
+}
+
+#refresh-settings {
+    margin-left: auto;
+}
+
+.settings-edit-button:disabled,
+.option-value-button:disabled,
+#settings-form button:disabled,
+#add-category:disabled,
+#add-option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogue-tabs {
+        gap: 5px;
+    }
+
+    .catalogue-tabs a {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .option-card {
+        padding: 14px;
+    }
+
+    .settings-field input,
+    .settings-field textarea,
+    .settings-field select {
+        font-size: 16px;
+    }
+
+}

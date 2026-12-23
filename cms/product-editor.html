@@ -188,7 +188,7 @@
                             Options &amp; variants
                         </button>
 
-                        <button type="button" disabled>
+                        <button type="button" data-editor-section="inventory" aria-pressed="false">
                             Inventory
                         </button>
 
@@ -592,7 +592,33 @@
 
                     <!-- Visibility -->
 
-                    <section id="editor-visibility"
+                    <section id="editor-inventory" class="workspace-panel" hidden>
+<h2>Inventory management</h2>
+<p id="inventory-notice" role="status"></p>
+<p id="inventory-error" class="workspace-error" role="alert" hidden></p>
+<div id="inventory-body" hidden>
+<div class="dashboard-stats">
+<div class="dashboard-stat">Total units <strong id="inv-total">0</strong></div>
+<div class="dashboard-stat">Low stock (active variants) <strong id="inv-low">0</strong></div>
+<div class="dashboard-stat">Out of stock (active variants) <strong id="inv-out">0</strong></div>
+</div>
+<div class="variant-section-heading"><h3>Inventory register</h3><button type="button" id="inv-refresh" class="btn filter-reset">Refresh</button></div>
+<div class="settings-field"><label for="inv-search">Search variants or SKUs</label><input id="inv-search" type="search"></div>
+<div class="dashboard-table-wrapper"><table class="dashboard-table variant-table"><thead><tr><th>Variant</th><th>SKU</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="inv-rows"></tbody></table></div>
+<div id="inv-adjust" class="variant-edit-panel" hidden>
+<h3 id="inv-title">Adjust stock</h3>
+<div class="settings-form-grid">
+<div class="settings-field"><label for="inv-mode">Adjustment type</label><select id="inv-mode"><option value="receive">Receive stock</option><option value="remove">Remove stock</option><option value="set">Set exact quantity</option></select></div>
+<div class="settings-field"><label for="inv-qty">Quantity</label><input id="inv-qty" type="number" min="0" max="2147483647" step="1"></div>
+<div class="settings-field"><label for="inv-reason">Reason (required)</label><textarea id="inv-reason" maxlength="500" rows="2"></textarea></div>
+</div><p id="inv-preview" aria-live="polite"></p>
+<div class="variant-edit-actions"><button type="button" id="inv-cancel" class="btn filter-reset">Cancel</button><button type="button" id="inv-save" class="btn btn-primary">Confirm stock adjustment</button></div>
+</div>
+<h3>Recent stock movements</h3><p>Latest 50 movements for this product.</p>
+<div class="dashboard-table-wrapper"><table class="dashboard-table variant-table"><thead><tr><th>Date</th><th>Variant / SKU</th><th>Type</th><th>Reason</th><th>Change</th><th>Before</th><th>After</th><th>Performed by (ID)</th></tr></thead><tbody id="inv-history"></tbody></table></div>
+</div></section>
+
+<section id="editor-visibility"
                              class="workspace-panel"
                              hidden>
 

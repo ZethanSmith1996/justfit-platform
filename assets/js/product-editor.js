@@ -1,3 +1,4 @@
+import { initInventory, openInventory, inventoryPending, inventoryBusy } from './inventory-manager.js';
 
 import { supabase } from './supabase-client.js';
 
@@ -172,6 +173,7 @@ function setBusy(busy) {
 
 
 function showSection(section) {
+    if (inventoryBusy()) return;
 
     $('editor-general').hidden =
         section !== 'general';
@@ -198,6 +200,8 @@ function showSection(section) {
 
     }
 
+    $('editor-inventory').hidden = section !== 'inventory';
+    if (section === 'inventory') openInventory();
     if (section === 'variants') {
 
         openVariantManager();
@@ -740,7 +744,7 @@ async function saveProduct(forceDraft = false) {
     if (
         !state.loaded ||
         state.saving ||
-        state.uncertain
+        state.uncertain || inventoryBusy()
     ) {
         return;
     }
@@ -1060,16 +1064,9 @@ async function changeLifecycle() {
 // Event listeners
 // -----------------------------------------------------
 
-document.querySelectorAll('[data-editor-section]')
-    .forEach(button => {
-
-        button.addEventListener('click', () => {
-
-            showSection(button.dataset.editorSection);
-
-        });
-
-    });
+document.querySelectorAll('[data-editor-section]').forEach(button => {
+    button.addEventListener('click', () => showSection(button.dataset.editorSection));
+});
 
 $('product-name').addEventListener(
     'input',
@@ -1090,7 +1087,7 @@ $('product-name').addEventListener(
 
 function handleGeneralChange(event) {
 
-    if (event.target.closest('#editor-variants')) {
+    if (event.target.closest('#editor-variants, #editor-inventory')) {
         return;
     }
 
@@ -1118,7 +1115,7 @@ form.addEventListener(
 
         if (
             event.target === form &&
-            !$('editor-variants').hidden
+            (!$('editor-variants').hidden || !$('editor-inventory').hidden)
         ) {
 
             return;
@@ -1177,7 +1174,7 @@ window.addEventListener(
         if (
             state.dirty ||
             state.saving ||
-            hasPendingVariantChanges()
+            hasPendingVariantChanges() || inventoryPending()
         ) {
 
             event.preventDefault();
@@ -1194,6 +1191,11 @@ window.addEventListener(
 // validation when saving from the Visibility section.
 
 form.noValidate = true;
+
+initInventory({
+    getProduct: () => state.product,
+    canWrite: () => state.loaded && !state.saving && !state.dirty && !state.uncertain && !hasPendingVariantChanges()
+});
 
 initialiseVariantManager({
 

@@ -1831,6 +1831,9 @@ export function hasPendingVariantChanges() {
 
 }
 
+let inventoryChanged = false;
+document.addEventListener("justfit:inventory-changed", () => { inventoryChanged = true; });
+
 export async function openVariantManager() {
 
     const product = getProduct();
@@ -1844,6 +1847,11 @@ export async function openVariantManager() {
     $('variant-manager').hidden = !product?.id;
 
     if (!product?.id) {
+        return;
+    }
+
+    if (inventoryChanged && !hasPendingVariantChanges()) {
+        if (await loadVariants()) inventoryChanged = false;
         return;
     }
 

@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Business Settings | JustFit CMS</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/shared.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/cms.css">
+
+    <script type="module"
+            src="../assets/js/workspace.js"></script>
+
+    <script type="module"
+        src="../assets/js/settings.js"></script>        
+
+    <link rel="stylesheet"
+          href="../assets/css/content-settings.css">
+
+</head>
+
+<body class="workspace-page" data-access="admin">
+
+    <div id="workspace-loading"
+         class="workspace-loading"
+         role="status">
+
+        Verifying secure access...
+
+    </div>
+
+    <div id="workspace"
+         class="workspace-layout"
+         hidden>
+
+        <aside id="workspace-sidebar"
+               class="workspace-sidebar">
+
+            <a href="index.html" class="logo">
+                Just<span>Fit</span>
+            </a>
+
+            <span class="nav-heading">
+                Management
+            </span>
+
+            <nav class="workspace-nav"
+                 aria-label="Staff navigation">
+
+                <a href="index.html">
+                    Dashboard
+                </a>
+
+                <a href="products.html">
+                    Products
+                </a>
+
+                <a href="orders.html">
+                    Orders
+                </a>
+
+                <a href="content.html">
+                    Website Management
+                </a>
+
+                <a href="settings.html"
+                   class="active"
+                   aria-current="page">
+                    Settings
+                </a>
+
+                <a href="../epos/index.html">
+                    EPOS - Till
+                </a>
+
+                <a href="../index.html">
+                    View Website
+                </a>
+
+            </nav>
+
+            <div class="workspace-sidebar-bottom">
+
+                <button type="button"
+                        class="signout-button"
+                        data-signout>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="workspace-content">
+
+            <header class="workspace-header">
+
+                <button type="button"
+                        id="workspace-menu-toggle"
+                        class="workspace-menu-toggle"
+                        aria-controls="workspace-sidebar"
+                        aria-expanded="false">
+                    Menu
+                </button>
+
+                <h1>Business Settings</h1>
+
+                <div class="staff-identity">
+
+                    <span class="staff-name"
+                          data-staff-name></span>
+
+                    <span class="staff-role"
+                          data-staff-role></span>
+
+                </div>
+
+            </header>
+
+            <main class="workspace-main">
+
+                <div id="workspace-error"
+                     class="workspace-error"
+                     role="alert"
+                     hidden></div>
+
+                <p id="editor-message" role="status" aria-live="polite"></p>
+
+                <section class="workspace-panel">
+
+                    <div id="editor-controls"></div>
+
+                    <form id="management-form" hidden>
+
+                        <div id="management-fields"></div>
+
+                        <div class="settings-form-actions">
+                            <button class="btn btn-secondary" type="button" id="reload-editor">
+                                Reload
+                            </button>
+                            <button class="btn btn-primary" type="submit">
+                                Save changes
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="workspace-panel" id="management-preview" hidden></section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

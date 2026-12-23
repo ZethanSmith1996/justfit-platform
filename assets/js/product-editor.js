@@ -1,3 +1,4 @@
+import { initMedia, openMedia, mediaBusy } from './image-manager.js';
 import { initInventory, openInventory, inventoryPending, inventoryBusy } from './inventory-manager.js';
 
 import { supabase } from './supabase-client.js';
@@ -173,7 +174,9 @@ function setBusy(busy) {
 
 
 function showSection(section) {
-    if (inventoryBusy()) return;
+    if (inventoryBusy() || mediaBusy()) return;
+    $('editor-media').hidden = section !== 'media';
+    if (section === 'media') openMedia();
 
     $('editor-general').hidden =
         section !== 'general';
@@ -744,7 +747,7 @@ async function saveProduct(forceDraft = false) {
     if (
         !state.loaded ||
         state.saving ||
-        state.uncertain || inventoryBusy()
+        state.uncertain || inventoryBusy() || mediaBusy()
     ) {
         return;
     }
@@ -1087,7 +1090,7 @@ $('product-name').addEventListener(
 
 function handleGeneralChange(event) {
 
-    if (event.target.closest('#editor-variants, #editor-inventory')) {
+    if (event.target.closest('#editor-variants, #editor-inventory, #editor-media')) {
         return;
     }
 
@@ -1115,7 +1118,7 @@ form.addEventListener(
 
         if (
             event.target === form &&
-            (!$('editor-variants').hidden || !$('editor-inventory').hidden)
+            (!$('editor-variants').hidden || !$('editor-inventory').hidden || !$('editor-media').hidden)
         ) {
 
             return;
@@ -1174,7 +1177,7 @@ window.addEventListener(
         if (
             state.dirty ||
             state.saving ||
-            hasPendingVariantChanges() || inventoryPending()
+            hasPendingVariantChanges() || inventoryPending() || mediaBusy()
         ) {
 
             event.preventDefault();
@@ -1243,3 +1246,5 @@ if (!$('workspace').hidden) {
     initialiseEditor();
 
 }
+
+initMedia({getProduct:()=>state.product,canWrite:()=>state.loaded&&!state.saving&&!state.dirty&&!state.uncertain&&!inventoryBusy()&&!hasPendingVariantChanges()});

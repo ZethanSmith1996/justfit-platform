@@ -1,3 +1,4 @@
+import { imageURL } from './image-manager.js';
 
 import { supabase } from './supabase-client.js';
 
@@ -546,6 +547,9 @@ function renderProductRow(product) {
         'No image'
     );
 
+    if (product.thumbnailURL) {
+        const img = document.createElement('img'); img.src=product.thumbnailURL; img.alt=''; img.style.cssText='width:100%;height:100%;object-fit:cover'; thumbnail.replaceChildren(img);
+    }
     const details = createElement(
         'div',
         'product-cell-details'
@@ -927,6 +931,9 @@ async function loadProducts() {
             categories
         );
 
+        const images = await fetchAllRows('product_images','id,product_id,storage_path,image_url,is_primary,sort_order');
+        images.sort((a,b)=>Number(b.is_primary)-Number(a.is_primary)||a.sort_order-b.sort_order);
+        await Promise.all(state.products.map(async p=>{const image=images.find(i=>i.product_id===p.id); if(image)try{p.thumbnailURL=await imageURL(image);}catch{}}));
         state.loaded = true;
 
         populateCategories();

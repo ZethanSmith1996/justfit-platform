@@ -1,7 +1,8 @@
 // JustFit — Shared storefront navigation and branding
 import { element, link, safeURL, settings, content } from './storefront-data.js';
 
-import { readBasket } from './basket-store.js';
+import { customer } from './customer-session.js';
+import { readBasket, basketReady } from './basket-store.js';
 
 function contrast(hex) {
     const channels = hex.slice(1).match(/../g).map((v) => parseInt(v, 16) / 255);
@@ -85,10 +86,14 @@ async function render() {
                 basket.textContent = 'Basket';
             }
         };
-        updateCount();
+        basketReady.then(updateCount).catch(() => { basket.textContent = 'Basket (unavailable)'; });
         window.addEventListener('justfit:basket-change', updateCount);
         window.addEventListener('storage', updateCount);
-        actions.append(form, basket, link('Account', 'login.html'));
+        const accountLink = link('Account', 'login.html');
+        customer().then((value) => {
+            if (value) accountLink.href = 'account.html';
+        }).catch(() => {});
+        actions.append(form, basket, accountLink);
         inner.append(toggle, logo(brand), nav, actions);
         bar.append(inner);
         header.replaceChildren(bar);

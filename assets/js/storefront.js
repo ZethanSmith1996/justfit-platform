@@ -1,6 +1,7 @@
 // JustFit — Homepage, catalogue, product and information views
 import { element, link, money, safeURL, catalogue, content, picture, productCard } from './storefront-data.js';
 import { addToBasket } from './basket-store.js';
+import { favouriteButton } from './favourites.js';
 import { branding } from './components.js';
 
 const main = document.querySelector('#main-content');
@@ -193,7 +194,7 @@ async function productPage() {
     add.disabled = true;
     const feedback = element('p');
     feedback.setAttribute('role', 'status');
-    details.append(status, quantityLabel, add, feedback, link('View basket', 'basket.html'));
+    details.append(status, quantityLabel, add, favouriteButton(product.id), feedback, link('View basket', 'basket.html'));
     add.onclick = async () => {
         add.disabled = true;
         try {
@@ -202,7 +203,7 @@ async function productPage() {
             const fresh = await catalogue();
             const variant = fresh.products.find((p) => p.id === product.id)?.variants.find((v) => v.id === id);
             if (!variant) throw new Error('This variant is no longer available.');
-            addToBasket(id, count, variant.stock_quantity);
+            await addToBasket(id, count, variant.stock_quantity);
             feedback.textContent = 'Added to your basket.';
         } catch (error) {
             feedback.textContent = error.message || 'Unable to add product.';

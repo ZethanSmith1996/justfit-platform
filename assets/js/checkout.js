@@ -1,7 +1,8 @@
 // JustFit — Basket, simulated checkout and local order confirmation.
 import { element, link, money, catalogue, picture, rpc } from './storefront-data.js';
 import { branding } from './components.js';
-import { readBasket, writeBasket, finishBasket, pendingKey } from './basket-store.js';
+import { readBasket, writeBasket, finishBasket, pendingKey, basketReady } from './basket-store.js';
+import { customer, checked } from './customer-session.js';
 import { supabase } from './supabase-client.js';
 
 const main = document.querySelector('#main-content');
@@ -22,6 +23,7 @@ function notice(text) {
 }
 
 async function load() {
+    await basketReady;
     const [data, brand] = await Promise.all([catalogue(), branding]);
     const lines = readBasket().map((row) => {
         const product = data.products.find((p) => p.variants.some((v) => v.id === row.variant_id));
@@ -99,7 +101,7 @@ async function basket() {
                 }
                 const rows = readBasket().filter((r) => r.variant_id !== row.variant_id);
                 if (!remove) rows.push({ variant_id: row.variant_id, quantity: count });
-                writeBasket(rows);
+                await writeBasket(rows);
                 await basket();
             } catch (error) {
                 feedback.textContent = error.message;
@@ -153,6 +155,8 @@ async function checkout() {
         left.append(notice('Return to your basket to resolve unavailable items.'));
         return;
     }
+    const account = await customer();
+    if (!account) left.append(link('Sign in to use saved details', 'login.html?return=checkout'));
     const form = element('form');
     form.append(element('h2', 'Contact and delivery address'));
     field(form, 'name', 'Full name');
@@ -164,6 +168,23 @@ async function checkout() {
     form.append(element('p', 'United Kingdom delivery only.'));
     const delivery = choice(form, 'delivery', 'Delivery method', [['standard', 'Standard'], ['express', 'Express']]);
     choice(form, 'payment', 'Simulated payment method', [['card', 'Card'], ['paypal', 'PayPal'], ['apple_pay', 'Apple Pay']]);
+    if (account) {
+        form.elements.name.value = `${account.profile.first_name} ${account.profile.last_name}`.trim();
+        form.elements.email.value = account.user.email;
+        const addresses = await checked(supabase.from('addresses').select('*').eq('user_id', account.user.id).order('is_default', { ascending: false }));
+        if (addresses.length) {
+            const saved = choice(form, 'saved_address', 'Saved address', [['', 'Enter manually'], ...addresses.map((a) => [a.id, a.label])]);
+            const apply = () => {
+                const address = addresses.find((a) => a.id === saved.value);
+                if (address) {
+                    for (const key of ['address_line_1', 'address_line_2', 'town', 'postcode']) form.elements[key].value = address[key] || '';
+                }
+            };
+            saved.onchange = apply;
+            if (addresses[0].is_default) { saved.value = addresses[0].id; apply(); }
+        }
+        if (account.profile.preferred_payment_method) form.elements.payment.value = account.profile.preferred_payment_method;
+    }
     const submit = element('button', 'Place simulated order', 'btn btn-primary');
     submit.type = 'submit';
     const feedback = notice('No card numbers or payment credentials are required.');
@@ -222,7 +243,7 @@ async function checkout() {
                 method: values.delivery, payment: values.payment,
                 items: lines.map((r) => ({ name: r.product.name, options: r.variant.values.map((v) => v.value).join(' / '), quantity: r.quantity, price: r.price }))
             }));
-            finishBasket();
+            await finishBasket();
             location.replace('confirmation.html');
         } catch (error) {
             feedback.textContent = request ? `Order outcome uncertain. Do not resubmit. Ask staff to check request ${request}.` : error.message || 'Checkout failed.';
